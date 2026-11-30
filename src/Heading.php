@@ -39,6 +39,8 @@ class Heading extends NovaHeading
      */
     public function asHtml()
     {
+        $this->asHtml = true;
+
         return $this->withMeta(['asHtml' => true]);
     }
 
