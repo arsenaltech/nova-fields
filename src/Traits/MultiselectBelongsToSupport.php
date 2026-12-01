@@ -75,8 +75,9 @@ trait MultiselectBelongsToSupport
 
     public function associatableResource($resourceClass)
     {
-        $resource = Nova::newResourceFromModel($this->resource);
-        $apiUrl = "/nova-api/{$resource::uriKey()}/associatable/{$this->attribute}";
+        $request = app(NovaRequest::class);
+        $uriKey = $request->route('resource') ?? Nova::newResourceFromModel($this->resource)::uriKey();
+        $apiUrl = "/nova-api/{$uriKey}/associatable/{$this->attribute}";
         return $this->api($apiUrl, $resourceClass);
     }
 
