@@ -112,11 +112,9 @@ export default {
         if (this.preview) {
             this.images.push(this.file.image);
         } else {
-            Minimum(
-                axios.get(this.file.image, {
-                    responseType: 'blob',
-                })
-            )
+            axios.get(this.file.image, {
+                responseType: 'blob',
+            })
                 .then(({ headers, data }) => {
                     const blob = new Blob([data], { type: headers['content-type'] });
                     let newImage = new Image();

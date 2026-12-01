@@ -15,8 +15,6 @@
 </template>
 
 <script>
-import { Minimum } from 'laravel-nova';
-
 export default {
     props: {
         src: String,
@@ -28,14 +26,12 @@ export default {
     }),
 
     mounted() {
-        Minimum(
-            new Promise((resolve, reject) => {
-                let image = new Image()
-                image.addEventListener('load', () => resolve(image))
-                image.addEventListener('error', () => reject())
-                image.src = this.src
-            })
-        )
+        new Promise((resolve, reject) => {
+            let image = new Image()
+            image.addEventListener('load', () => resolve(image))
+            image.addEventListener('error', () => reject())
+            image.src = this.src
+        })
             .then(image => {
                 image.className = 'block w-full'
                 image.draggable = false
