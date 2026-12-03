@@ -133,12 +133,14 @@ export default {
         options.minDate = this.minDate;
       }
       this.flatpickr = flatpickr(this.$refs.datePicker, options);
-      if (!this.enableMinutes) {
+      if (this.enableTime && !this.enableMinutes) {
         this.$nextTick(() => {
           let timeContainer = this.flatpickr.calendarContainer.querySelector('.flatpickr-time');
-          let minuteInput = timeContainer.querySelector('.flatpickr-minute');
-          minuteInput.parentNode.remove();
-          timeContainer.querySelector('.flatpickr-time-separator').remove();
+          let minuteInput = timeContainer?.querySelector('.flatpickr-minute');
+          if (minuteInput) {
+            minuteInput.parentNode.remove();
+          }
+          timeContainer?.querySelector('.flatpickr-time-separator')?.remove();
         });
       }
     },
